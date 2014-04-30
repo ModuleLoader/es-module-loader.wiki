@@ -13,7 +13,8 @@ The currently suggested form for extensions is:
 ```javascript
 function myExtension(loader) {
   // add the extension to the list of extensions applied
-  loader.extensions = (loader.extensions || []).push(myExtension);
+  loader.extensions = loader.extensions || [];
+  loader.extensions.push(myExtension);
   
   // now apply the extension
   loader.normalize = function() {
