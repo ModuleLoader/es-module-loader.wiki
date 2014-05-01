@@ -17,16 +17,17 @@ These rules involve:
 ```javascript
 function myExtension(loader) {
   // 1. extension configuration is bound to the loader
+  // 2. we can't assume that any default configuration already exists
   function getConfig(loader) {
     return loader.myExtensionConfig || { ..defaults.. };
   }
 
-  // 2. private variables can never hold state that is unique to the loader instance
+  // 3. private variables can never hold state that is unique to the loader instance
   var privateVar = 'stateless information';
   
   var oldNormalize = loader.normalize;
   loader.normalize = function() {
-    // 3. extension hooks ALWAYS rebind loader to reference the current loader
+    // 4. extension hooks ALWAYS rebind loader to reference the current loader
     var loader = this;
 
     Promise.resolve(oldNormalize).then(function(name) {
