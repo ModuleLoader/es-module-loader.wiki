@@ -17,9 +17,10 @@ These rules involve:
 ```javascript
 function myExtension(loader) {
   // 1. extension configuration is bound to the loader
-  // 2. we can't assume that any default configuration already exists
   function getConfig(loader) {
-    return loader.myExtensionConfig || { ..defaults.. };
+     // 2. we can't assume that any default configuration already exists
+    loader.myExtensionConfig = loader.myExtensionConfig || { ..defaults.. };
+    return loader.myExtensionConfig;
   }
 
   // 3. private variables can never hold state that is unique to the loader instance
