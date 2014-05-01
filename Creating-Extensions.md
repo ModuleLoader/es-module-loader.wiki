@@ -31,7 +31,7 @@ function myExtension(loader) {
     // 4. extension hooks ALWAYS rebind loader to reference the current loader
     var loader = this;
 
-    return Promise.resolve(oldNormalize.call(this, name, parentName, referrerName).then(function(name) {
+    return Promise.resolve(oldNormalize.call(this, name, parentName, referrerName)).then(function(name) {
       return doSomething(name, getConfig(loader));
     });
   }
