@@ -30,7 +30,7 @@ function myExtension(loader) {
     var loader = this;
 
     Promise.resolve(oldNormalize).then(function(name) {
-      return doSomething(name, getconfig(loader));
+      return doSomething(name, getConfig(loader));
     });
   }
 }
