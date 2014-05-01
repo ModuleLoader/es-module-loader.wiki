@@ -27,11 +27,11 @@ function myExtension(loader) {
   var privateVar = 'stateless information';
   
   var oldNormalize = loader.normalize;
-  loader.normalize = function() {
+  loader.normalize = function(name, parentName, referrerName) {
     // 4. extension hooks ALWAYS rebind loader to reference the current loader
     var loader = this;
 
-    Promise.resolve(oldNormalize).then(function(name) {
+    return Promise.resolve(oldNormalize.call(this, name, parentName, referrerName).then(function(name) {
       return doSomething(name, getConfig(loader));
     });
   }
