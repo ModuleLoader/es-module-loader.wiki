@@ -1,23 +1,37 @@
 (work in progress)
 
-### Extension Branding
+### Extension Invariants
 
-When adding extensions to a loader, it can be useful to be able to tell which extensions have been applied.
+When using a loader to do a build, it is often necessary to clone a loader entirely. 
 
-Also when using a loader to do a build, it is often necessary to clone a loader entirely. By knowing the extensions applied to a loader, we can easily then create many loader instances with the same loading extension behaviour.
+This is done with:
 
-In order for the above to work out, we need an agreed **extension convention** between extensions to play nicely with these ideas.
+```javascript
+  var clonedLoader = new Loader(existingLoader);
+```
 
-The currently suggested form for extensions is:
+In order for this clone to work out, extensions have to be written to carefully scope uniquely to the loader through the `this` binding.
+
+These rules involve:
 
 ```javascript
 function myExtension(loader) {
-  // add the extension to the list of extensions applied
-  loader.extensions = loader.extensions || [];
-  loader.extensions.push(myExtension);
+  // 1. extension configuration is bound to the loader
+  function getConfig(loader) {
+    return loader.myExtensionConfig || { ..defaults.. };
+  }
+
+  // 2. private variables can never hold state that is unique to the loader instance
+  var privateVar = 'stateless information';
   
-  // now apply the extension
+  var oldNormalize = loader.normalize;
   loader.normalize = function() {
+    // 3. extension hooks ALWAYS rebind loader to reference the current loader
+    var loader = this;
+
+    Promise.resolve(oldNormalize).then(function(name) {
+      return doSomething(name, getconfig(loader));
+    });
   }
 }
 ```
