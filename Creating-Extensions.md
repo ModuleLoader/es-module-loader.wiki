@@ -78,6 +78,7 @@ function myExtension(loader) {
     });
   }
 }
+```
 
 ### Loader Hooks
 
