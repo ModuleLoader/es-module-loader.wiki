@@ -19,6 +19,7 @@ When compiling ES6 modules to ES5, the Traceur `instantiate` output generates so
   System.register(['./dep'], function(deps) {
     var s, C;
     var func = function func() {
+      // every occurrence of `q` in scope replaced with the live binding
       return deps['./dep']['p'];
     }
     return {
