@@ -20,7 +20,7 @@ When compiling ES6 modules to ES5, the Traceur `instantiate` output generates so
     var s, C;
     var func = function func() {
       // every occurrence of `q` in scope replaced with the live binding
-      return deps['./dep']['p'];
+      return deps[0]['p'];
     }
     return {
       exports: {
