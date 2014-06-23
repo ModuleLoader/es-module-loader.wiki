@@ -138,7 +138,7 @@ function instantiate(load) {
   return {
     deps: ['some', 'dependencies'],
     execute: function() {
-      return Module({
+      return loader.newModule({
         some: 'export'
       });
     }
