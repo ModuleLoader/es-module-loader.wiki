@@ -119,7 +119,10 @@ export { decrypt as dec };              // export a variable as a new name
 export { encrypt as en } from 'crypto'; // export an export from another module
 export * from 'crypto';                 // export all exports from another module
 
-module crypto from 'crypto';            // import an entire module instance object
+// DEPRECATED:
+// module crypto from 'crypto';            // import an entire module instance object
+// CURRENT NEW PROPOSAL:
+// import * as crypto from 'crypto';
 ```
 
 Note that any valid declaration can be exported. In ES6, this includes `class` (as in the example above), `const`, and `let`.
