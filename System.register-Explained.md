@@ -23,19 +23,23 @@ When compiling ES6 modules to ES5, the Traceur `instantiate` output generates so
     }
     return {
       setters: [
-      // every time 'dep' updates an export, 
+      // every time a dependency updates an export, 
       // this function is called to update the local binding
+      // the setter array matches up with the dependency array above
       function(m) {
         q = m.p;
       }
       ],
       execute: function() {
-        s = 'local';
-        C = $traceurRuntime.createClass(...);
+        // use the export function to update the exports of this module
+        $__export('s', s = 'local');
+        $__export('C', C = $traceurRuntime.createClass(...));
       }
     };
   });
 ```
+
+Initial exports and changes to exports are pushed through the setter function, `$__export`. Values of dependencies and changes to dependency bindings are set through the dependency setters, `setters`, corresponding to the `$__export` calls of dependencies.
 
 The initial function sets up all the bindings, and the execution is entirely separated from this process. All of the modules in the tree first run this first function setting up all the bindings. Then we separately run all the execution functions left to right from the bottom of the tree ending at circular references.
 
