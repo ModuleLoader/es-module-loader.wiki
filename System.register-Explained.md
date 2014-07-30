@@ -43,4 +43,4 @@ Initial exports and changes to exports are pushed through the setter function, `
 
 Functions and variables get hoisted into the declaration scope. This outer function sets up all the bindings, and the execution is entirely separated from this process. All of the modules in the tree first run this first function setting up all the bindings. Then we separately run all the execution functions left to right from the bottom of the tree ending at circular references.
 
-In this way we get the live binding and circular reference support exactly as expected by the spec, while supporting ES3 environments.
+In this way we get the live binding and circular reference support exactly as expected by the spec, while supporting ES3 environments for the module syntax conversion.
