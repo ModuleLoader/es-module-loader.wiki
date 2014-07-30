@@ -16,27 +16,19 @@ When compiling ES6 modules to ES5, the Traceur `instantiate` output generates so
 ->
 
 ```javascript
-  System.register(['./dep'], function(deps) {
-    var s, C;
-    var func = function func() {
-      // every occurrence of `q` in scope replaced with the live binding
-      return deps[0]['p'];
+  System.register(['./dep'], function($__export) {
+    var s, C, q;
+    function func() {
+      return q;
     }
     return {
-      exports: {
-        get C() {
-          return C;
-        },
-        set C(val) {
-          C = val;
-        },
-        get func() {
-          return func;
-        },
-        set func(val) {
-          func = val;
-        }
-      },
+      setters: [
+      // every time 'dep' updates an export, 
+      // this function is called to update the local binding
+      function(m) {
+        q = m.p;
+      }
+      ],
       execute: function() {
         s = 'local';
         C = $traceurRuntime.createClass(...);
@@ -49,6 +41,4 @@ The initial function sets up all the bindings, and the execution is entirely sep
 
 Functions and variables get hoisted into the declaration scope. Note that classes are let bindings with a temporal dead zone, so they remain in the execute scope. Ideally these let bindings should throw which is an optimization that should be made.
 
-Setters are used so that bindings can be updated as well.
-
-There is also support for `export *` using the `exportStar: ['moduleName']` property on the return object.
+The setter functions allow bindings to be updated efficiently by the loader, while matching the spec behaviour.
