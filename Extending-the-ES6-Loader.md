@@ -40,46 +40,6 @@ A custom loader can be created with:
   });
 ```
 
-We can also clone the `System` loader in this way:
-
-```javascript
-  var systemClone = new Loader(System);
-  systemClone.baseURL = '/';
-  systemClone.paths = { '*': '*.js' };
-```
-
-### Extension Conventions
-
-Cloning the loader can be very useful on the server when creating loader traces.
-
-In order for this to work out, we have to follow some rules of binding when creating extensions.
-
-These concepts are still being worked out, but the suggested form currently is:
-
-```javascript
-function myExtension(loader) {
-  // 1. extension configuration is bound to the loader
-  function getConfig(loader) {
-     // 2. we can't assume that any default configuration already exists
-    loader.myExtensionConfig = loader.myExtensionConfig || { ..defaults.. };
-    return loader.myExtensionConfig;
-  }
-
-  // 3. private variables can never hold state that is unique to the loader instance
-  var privateVar = 'stateless information';
-  
-  var oldNormalize = loader.normalize;
-  loader.normalize = function(name, parentName, referrerName) {
-    // 4. extension hooks ALWAYS rebind loader to reference the current loader
-    var loader = this;
-
-    return Promise.resolve(oldNormalize.call(this, name, parentName, referrerName)).then(function(name) {
-      return doSomething(name, getConfig(loader));
-    });
-  }
-}
-```
-
 ### Loader Hooks
 
 The signatures for all the loader hooks is provided below:
