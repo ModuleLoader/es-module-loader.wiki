@@ -21,6 +21,7 @@ When compiling ES6 modules to ES5, the Traceur `instantiate` output generates so
     function func() {
       return q;
     }
+    $__export('func', func);
     return {
       setters: [
       // every time a dependency updates an export, 
@@ -41,6 +42,6 @@ When compiling ES6 modules to ES5, the Traceur `instantiate` output generates so
 
 Initial exports and changes to exports are pushed through the setter function, `$__export`. Values of dependencies and changes to dependency bindings are set through the dependency setters, `setters`, corresponding to the `$__export` calls of dependencies.
 
-Functions and variables get hoisted into the declaration scope. This outer function sets up all the bindings, and the execution is entirely separated from this process. All of the modules in the tree first run this first function setting up all the bindings. Then we separately run all the execution functions left to right from the bottom of the tree ending at circular references.
+Functions and variables get hoisted into the declaration scope. This outer function sets up all the bindings, and the execution is entirely separated from this process. Hoisted functions are immediately exported. All of the modules in the tree first run this first function setting up all the bindings. Then we separately run all the execution functions left to right from the bottom of the tree ending at circular references.
 
 In this way we get the live binding and circular reference support exactly as expected by the spec, while supporting ES3 environments for the module syntax conversion.
