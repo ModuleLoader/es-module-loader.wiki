@@ -108,7 +108,7 @@ function instantiate(load) {
 
 For a more in-depth overview of creating with custom loaders, some resources are provided below:
 
-* The [System Loader implementation](https://github.com/ModuleLoader/es6-module-loader/blob/master/lib/es6-module-loader.js#L804)
+* The [System Loader implementation](https://github.com/ModuleLoader/es6-module-loader/blob/master/src/loader.js#L867)
 * [ES6 Loader API guide](https://gist.github.com/dherman/7568080)
 * [ES6 Module Specification, latest draft](https://people.mozilla.org/~jorendorff/es6-draft.html)
 * [Yehuda Katz's essay](https://gist.github.com/wycats/51c96e3adcdb3a68cbc3) (outdated)
