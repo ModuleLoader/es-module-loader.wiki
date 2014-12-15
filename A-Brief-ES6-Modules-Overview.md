@@ -11,9 +11,7 @@ A module loader provides the ability to dynamically load modules, and also keeps
 Typically, in production, the module registry would be populated by an initial compiled bundle of modules. Later in the page state, it may become necessary to dynamically
 load a new module. This module can then share dependencies with the initial page bundle without having to reload any dependencies.
 
-The ES6 Module Specification defines the module syntax for ES6 module files, and also defines a module loader factory class for creating ES6-compatible module loaders.
-
-Module code is treated differently to scripts due to the nature of exports and imports. This is why the `<script type="module">` tag is introduced to distinguish script code from module code. Scripts cannot export or import, but are able to use the dynamic loader `System.import(...)`.
+Module code is treated differently to scripts due to the nature of exports and imports. This is why the `<script type="module">` tag is introduced to distinguish script code from module code.
 
 ### Module Names and baseURL
 
