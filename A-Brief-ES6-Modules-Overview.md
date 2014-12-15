@@ -1,11 +1,5 @@
 ## Background
 
-### Specifications
-
-The new ES6 module specification defines a module system in JavaScript using `import` and `export` syntax. For dynamically loading modules, a dynamic module loader factory is also included in the specification (`new Loader`).
-
-A separate browser specification defines a dynamic ES6 module loader for the browser, `window.System`, as well as a `<module>` tag for using modules.
-
 ### Modules and Module Loaders
 
 A module is simply a JavaScript file written with module syntax. Modules _export_ values, which can then be _imported_ by other modules.
