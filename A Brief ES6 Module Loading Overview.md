@@ -23,13 +23,6 @@ Module names are just like moduleIDs in RequireJS. Non-relative module names (no
 
 Relative module names can be written `'./local-module'` to load relative to their parent module name. `..` syntax is also supported allowing easily portable modules.
 
-The `baseURL` is set to the current page path by default. It is a property of the `System` loader and can be changed:
-
-```javascript
-  System.baseURL = '/lib/';
-  System.baseURL = 'http://mysite.com/js/';
-```
-
 ## ES6 Module Syntax
 
 ### Exporting
