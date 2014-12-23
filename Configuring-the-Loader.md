@@ -9,6 +9,8 @@ We can alter this with:
   System.import('module'); // now loads "/js/lib/module.js"
 ```
 
+> Note that using `System.import` to load URLs is not currently supported, instead use paths for this as documented below.
+
 ### Paths Implementation
 
 _Note: This is a specification under discussion and not confirmed. This implementation will likely change._
