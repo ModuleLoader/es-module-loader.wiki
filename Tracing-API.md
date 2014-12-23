@@ -4,7 +4,7 @@ Enable tracing and start importing modules:
 
 ```javascript
   loader.trace = true;
-  loader.execute = true; // optional, disables execution of module bodies
+  loader.execute = false; // optional, disables execution of module bodies
 
   loader.import('some/module').then(function() {
     /*
