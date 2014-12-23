@@ -31,4 +31,4 @@ Enable tracing and start importing modules:
   });
 ```
 
-Then start importing modules normally before reading the `loader.loads` value.
+So tracing can be done by importing a module, then reading its normalized name off of `loader.loads` (it is probably advisable to separately call `loader.normalize` to determine this).
