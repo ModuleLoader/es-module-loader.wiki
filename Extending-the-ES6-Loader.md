@@ -26,6 +26,21 @@ To use custom loader hooks, one would typically override the System loader hooks
   }
 ```
 
+### Custom Extension Example - Cache Busting Extension
+
+```jvascript
+var systemLocate = System.locate;
+System.locate = function(load) {
+  var System = this; // its good to ensure exact instance-binding
+  return Promise.resolve(systemLocate.call(this, load)).then(function(address) {
+    return address + System.cacheBust;
+  });
+}
+System.cacheBust = '?bust=' + Date.now();
+```
+
+The above will add a customizable cache-busting query parameter to all requests. Custom filtering could even be added as well to only do this for certain requests.
+
 ### Creating a Custom Loader
 
 A custom loader can be created with:
