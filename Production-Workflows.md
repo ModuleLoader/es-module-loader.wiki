@@ -4,14 +4,14 @@ When in production, it is not suitable to load ES6 modules and syntax in the bro
 
 #### System.register Output
 
-There is a `modules=instantiate` build output in Traceur that can be used with the ES6 Module Loader, provided it has the [System.register extension](https://github.com/systemjs/systemjs/blob/master/lib/extension-register.js)
+There is a `modules=instantiate` build output in Traceur and `modules=system` output in 6to5 that can be used with the ES6 Module Loader, provided it has the [System.register extension](https://github.com/systemjs/systemjs/blob/master/lib/extension-register.js)
 from [SystemJS](https://github.com/systemjs/systemjs).
 
 The benefit of this output is that it provides full support for circular references and live module bindings.
 
 This output format is explained here - https://github.com/ModuleLoader/es6-module-loader/wiki/System.register-Explained.
 
-A basic example of using this extension with a build would be the following:
+A basic example of using this extension with a Traceur build would be the following (although the related similar workflow would apply for 6to5):
 
 1. Build all ES6 modules into ES5 System.register form:
 
