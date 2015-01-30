@@ -42,5 +42,11 @@ It is also possible to define wildcard paths rules. The most specific rule will 
 Custom [Traceur compilation options](https://github.com/google/traceur-compiler/blob/master/src/Options.js#L25) can be set through `System.traceurOptions`, eg:
 
 ```javascript
-System.traceurOptions.annotations = true;
+System.traceurOptions = { annotations = true };
+```
+
+or if using 6to5:
+
+```javascript
+System.to5Options = { experimental: true };
 ```
