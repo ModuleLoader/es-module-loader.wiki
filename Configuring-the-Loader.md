@@ -45,8 +45,8 @@ Custom [Traceur compilation options](https://github.com/google/traceur-compiler/
 System.traceurOptions = { annotations = true };
 ```
 
-or if using 6to5:
+or if using Babel:
 
 ```javascript
-System.to5Options = { experimental: true };
+System.babelOptions = { experimental: true };
 ```
