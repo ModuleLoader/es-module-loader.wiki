@@ -1,6 +1,6 @@
 ### What it is
 
-System.register can be considered as a new module format designed to support the exact semantics of ES6 modules within ES5. It is an open format supported by both Traceur and Babel. All dynamic binding and circular reference behaviors supported by ES6 modules are supported by this format, and conversely, all behaviors of this format are supported by ES6 modules. In this way it acts as a safe and comprehensive target format for the polyfill path into ES6 modules.
+System.register can be considered as a new module format designed to support the exact semantics of ES6 modules within ES5. It is a format that was developed out of collaboration and is supported in Traceur and Babel. All dynamic binding and circular reference behaviors supported by ES6 modules are supported by this format, and conversely, all behaviors of this format are supported by ES6 modules. In this way it acts as a safe and comprehensive target format for the polyfill path into ES6 modules.
 
 ### How it works
 
