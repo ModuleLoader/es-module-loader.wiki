@@ -39,7 +39,7 @@ It is also possible to define wildcard paths rules. The most specific rule will 
 
 ### Custom Compilation Options
 
-Custom [Traceur compilation options](https://github.com/google/traceur-compiler/blob/master/src/Options.js#L25) can be set through `System.traceurOptions`, eg:
+Custom [Traceur compilation options](https://github.com/google/traceur-compiler/wiki/Options-for-Compiling) can be set through `System.traceurOptions`, eg:
 
 ```javascript
 System.traceurOptions = { annotations = true };
