@@ -1,6 +1,8 @@
 ### What it is
 
-System.register can be considered as a new module format designed to support the exact semantics of ES6 modules within ES5. It is a format that was developed out of collaboration and is supported in Traceur and Babel. All dynamic binding and circular reference behaviors supported by ES6 modules are supported by this format, and conversely, all behaviors of this format are supported by ES6 modules. In this way it acts as a safe and comprehensive target format for the polyfill path into ES6 modules.
+System.register can be considered as a new module format designed to support the exact semantics of ES6 modules within ES5. It is a format that was developed out of collaboration and is supported in Traceur and Babel. All dynamic binding and circular reference behaviors supported by ES6 modules are supported by this format, and conversely, all behaviors of this format will be supported in ES6 modules. In this way it acts as a safe and comprehensive target format for the polyfill path into ES6 modules.
+
+To run the format, a suitable loader implementation needs to be used that understands how to execute it. Currently these include [SystemJS](https://github.com/systemjs/systemjs), [SystemJS Self-Executing Bundles](https://github.com/systemjs/builder#sfx-bundles) and [ES6 Micro Loader](https://github.com/caridy/es6-micro-loader).
 
 ### How it works
 
