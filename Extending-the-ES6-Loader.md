@@ -28,7 +28,7 @@ To use custom loader hooks, one would typically override the System loader hooks
 
 ### Custom Extension Example - Cache Busting Extension
 
-```jvascript
+```javascript
 var systemLocate = System.locate;
 System.locate = function(load) {
   var System = this; // its good to ensure exact instance-binding
