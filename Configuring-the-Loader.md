@@ -61,7 +61,7 @@ To set custom paths to Babel or Traceur use paths configuration:
 System.paths['traceur'] = 'path/to/traceur.js';
 ```
 
-Alternatively if you know that the transpiler will be needed, it will be detected from the global (`window[System.transpiler]`) if it is present before ES6 Module Loader is loaded:
+Alternatively if you know that the transpiler will be needed, it will be detected from the global (`window[System.transpiler]`) when the first module is loaded, so can be loaded before ES6 Module Loader:
 
 ```html
 <script src="traceur.js"></script>
