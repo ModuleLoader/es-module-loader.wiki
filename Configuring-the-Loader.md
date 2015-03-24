@@ -53,23 +53,17 @@ System.babelOptions = { experimental: true };
 
 ### Finding the Transpiler
 
-By default, SystemJS will look for the transpiler at either `babel.js` or `traceur.js` in the same folder as SystemJS itself. It will then also look for their runtimes at `babel-helpers.js` or `traceur-runtime.js`.
+The transpiler is loaded as a module itself, so will follow normal paths rules.
 
-To set custom paths for these, data-attributes can be set on the script loading SystemJS itself:
+To set custom paths to Babel or Traceur use paths configuration:
 
-```html
-<script src="system.js"
-  data-traceur-src="traceur.js"
-  data-traceur-runtime-src="traceur-runtime.js"
-  data-babel-src="babel.js"
-  data-babel-helpers-src="babel-helpers.js"
->
+```javascript
+System.paths['traceur'] = 'path/to/traceur.js';
 ```
 
-Alternatively if you know that the transpiler will be needed, it can be preferable simply to include it before SystemJS itself:
+Alternatively if you know that the transpiler will be needed, it will be detected from the global (`window[System.transpiler]`) if it is present before ES6 Module Loader is loaded:
 
 ```html
 <script src="traceur.js"></script>
 <script src="es6-module-loader.js"></script>
-<script src="system.js"></script>
 ```
