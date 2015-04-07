@@ -13,8 +13,6 @@ We can alter this with:
 
 ### Paths Implementation
 
-_Note: This is a specification under discussion and not confirmed. This implementation will likely change._
-
 The System loader provides paths rules used by the standard `locate` function.
 
 For example, we might want to load `jquery` from a CDN location. For this we can provide a paths rule:
@@ -36,6 +34,8 @@ It is also possible to define wildcard paths rules. The most specific rule will 
     // ...
   });
 ```
+
+Rule specificity is determined by an exact paths match first, followed by the last deepest wildcard match.
 
 ### Custom Compilation Options
 
