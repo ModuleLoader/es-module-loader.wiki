@@ -53,6 +53,8 @@ System.babelOptions = { experimental: true };
 
 ### Finding the Transpiler
 
+For Babel use the `browser.js` file contained in the `babel-core` npm module. For Traceur use the `traceur.js file contained in the `traceur` npm module bin folder.
+
 The transpiler is loaded as a module itself, so will follow normal paths rules.
 
 To set custom paths to Babel or Traceur use paths configuration:
