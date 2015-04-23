@@ -41,7 +41,7 @@ When compiling ES6 modules to ES5, the Traceur `instantiate` output and Babel `s
       ],
       execute: function() {
         // use the export function to update the exports of this module
-        s = 'local';
+        $__export('s', s = 'local');
         $__export('C', C = $traceurRuntime.createClass(...));
       }
     };
