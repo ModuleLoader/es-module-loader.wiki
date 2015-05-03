@@ -57,3 +57,17 @@ In this way we get the live binding and circular reference support exactly as ex
 #### Metadata
 
 The next iteration of this format will include support for ES6 module meta information through a new System.register argument as soon as the specification for this is proposed.
+
+### Limitations
+
+The main limitation with authoring in this format and transitioning to ES6 is if unresolved exports exist such as:
+
+```javascript
+import {p} from 'q';
+```
+
+Where module `q` does not export a `p` at all.
+
+This code will run in the System.register output but not in ES6 environments.
+
+While this format can be adjusted to handle the SyntaxErrors that get thrown when an imported name does not exist, for performance and code-size constraints this is not provided. Ideally static checking via tooling should catch these issues rather.
