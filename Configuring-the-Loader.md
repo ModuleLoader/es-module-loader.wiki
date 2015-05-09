@@ -18,13 +18,15 @@ The System loader provides paths rules used by the standard `locate` function.
 For example, we might want to load `jquery` from a CDN location. For this we can provide a paths rule:
 
 ```javascript
-  System.paths['jquery'] = '//code.jquery.com/jquery-1.10.2.min.js';
+  System.paths['jquery'] = '//ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js';
   System.import('jquery').then(function($) {
     // ...
   });
 ```
 
 Any reference to `jquery` in other modules will also use this same version.
+
+**Be carefull**：When developing, System loader uses xhr method to load script from CDN site, so there might be some Cross-Origin problems.
 
 It is also possible to define wildcard paths rules. The most specific rule will be used:
 
