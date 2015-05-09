@@ -26,7 +26,7 @@ For example, we might want to load `jquery` from a CDN location. For this we can
 
 Any reference to `jquery` in other modules will also use this same version.
 
-**Be carefull**：When developing, System loader uses xhr method to load script from CDN site, so there might be some Cross-Origin problems.
+**Be careful**：When developing, System loader uses xhr method to load script from CDN site, so there might be some Cross-Origin problems.
 
 It is also possible to define wildcard paths rules. The most specific rule will be used:
 
