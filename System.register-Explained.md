@@ -1,8 +1,16 @@
 ### What it is
 
-System.register can be considered as a new module format designed to support the exact semantics of ES6 modules within ES5. It is a format that was developed out of collaboration and is supported in Traceur and Babel. All dynamic binding and circular reference behaviors supported by ES6 modules are supported by this format, and conversely, all behaviors of this format will be supported in ES6 modules. In this way it acts as a safe and comprehensive target format for the polyfill path into ES6 modules.
+System.register can be considered as a new module format designed to support the exact semantics of ES6 modules within ES5. It is a format that was developed out of collaboration and is supported as a module output in Traceur (as _instantiate_), Babel and TypeScript (as _system_). All dynamic binding and circular reference behaviors supported by ES6 modules are supported by this format. In this way it acts as a safe and comprehensive target format for the polyfill path into ES6 modules.
 
 To run the format, a suitable loader implementation needs to be used that understands how to execute it. Currently these include [SystemJS](https://github.com/systemjs/systemjs), [SystemJS Self-Executing Bundles](https://github.com/systemjs/builder#sfx-bundles) and [ES6 Micro Loader](https://github.com/caridy/es6-micro-loader). The ES6 Module Loader polyfill also uses this format internally when transpiling and executing ES6.
+
+### Bundled vs On-Demand
+
+Just like AMD define, System.register can be both named and anonymous.
+
+When a module name string is provided as the first argument in the `System.register` call, the format is suitable for naming multiple modules in the same JS file creating a bundle format.
+
+When files are separately compiled, with only one `System.register` call per module, the name should not be set. This allows the importing environment to name the module into whatever namespace it likes without imposing a specific schema for maximum portability.
 
 ### How it works
 
@@ -57,6 +65,8 @@ In this way we get the live binding and circular reference support exactly as ex
 #### Metadata
 
 The next iteration of this format will include support for ES6 module meta information through a new System.register argument as soon as the specification for this is proposed.
+
+### 
 
 ### Limitations
 
