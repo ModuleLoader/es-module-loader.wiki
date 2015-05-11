@@ -4,7 +4,7 @@ System.register can be considered as a new module format designed to support the
 
 To run the format, a suitable loader implementation needs to be used that understands how to execute it. Currently these include [SystemJS](https://github.com/systemjs/systemjs), [SystemJS Self-Executing Bundles](https://github.com/systemjs/builder#sfx-bundles) and [ES6 Micro Loader](https://github.com/caridy/es6-micro-loader). The ES6 Module Loader polyfill also uses this format internally when transpiling and executing ES6.
 
-### Bundled vs On-Demand
+#### Bundled vs On-Demand
 
 Just like AMD define, System.register can be both named and anonymous.
 
@@ -65,8 +65,6 @@ In this way we get the live binding and circular reference support exactly as ex
 #### Metadata
 
 The next iteration of this format will include support for ES6 module meta information through a new System.register argument as soon as the specification for this is proposed.
-
-### 
 
 ### Limitations
 
