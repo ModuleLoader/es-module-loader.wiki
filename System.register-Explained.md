@@ -1,3 +1,5 @@
+_This Wiki page is out of date and covers the ES6 Module Loader v0.16 branch only. For the latest documentation, see https://github.com/ModuleLoader/es6-module-loader/tree/master/docs._
+
 ### What it is
 
 System.register can be considered as a new module format designed to support the exact semantics of ES6 modules within ES5. It is a format that was developed out of collaboration and is supported as a module output in Traceur (as _instantiate_), Babel and TypeScript (as _system_). All dynamic binding and circular reference behaviors supported by ES6 modules are supported by this format. In this way it acts as a safe and comprehensive target format for the polyfill path into ES6 modules.
