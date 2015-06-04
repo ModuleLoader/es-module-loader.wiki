@@ -1,4 +1,4 @@
-_This Wiki page is out of date and covers ES6 Module Loader v0.16 branch only. For the latest documentation, see https://github.com/ModuleLoader/es6-module-loader/tree/master/docs._
+_This Wiki page is out of date and covers the ES6 Module Loader v0.16 branch only. For the latest documentation, see https://github.com/ModuleLoader/es6-module-loader/tree/master/docs._
 
 ## Background
 
