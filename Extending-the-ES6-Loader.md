@@ -1,3 +1,5 @@
+_This Wiki page is out of date and covers the ES6 Module Loader v0.16 branch only. For the latest documentation, see https://github.com/ModuleLoader/es6-module-loader/tree/master/docs._
+
 ### Extending the ES6 Loader
 
 The ES6 specification defines a loader through five hooks:
