@@ -34,7 +34,7 @@ When compiling ES6 modules to ES5, the Traceur `instantiate` output and Babel `s
 ->
 
 ```javascript
-  System.register(['./dep'], function($__export) {
+  System.register(['./dep'], function($__export, __moduleName) {
     var s, C, q;
     function func() {
       return q;
